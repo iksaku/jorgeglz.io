@@ -5,10 +5,10 @@ const navLinks = [
 ]
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-white/5 bg-zinc-950/80 px-6 backdrop-blur-md">
-  <nav aria-label="Main" class="mx-auto flex max-w-5xl items-center justify-between py-3">
-    <a href="/" class="flex items-center gap-2 text-base font-semibold tracking-tight text-zinc-50">
-      <span aria-hidden="true" class="size-2 rounded-full bg-orange-400"></span>
+<header class="sticky top-0 z-40 w-full border-b border-rule bg-page/95 px-6 backdrop-blur-md">
+  <nav aria-label="Main" class="mx-auto flex max-w-[70rem] items-center justify-between py-4 sm:py-5">
+    <a href="/" class="flex items-center gap-2 text-base font-semibold tracking-tight text-ink">
+      <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
       JorgeGlz
     </a>
 
@@ -22,8 +22,8 @@ const navLinks = [
                 href={href}
                 aria-current={current ? 'page' : undefined}
                 class:list={[
-                  'rounded-full px-3 py-1 text-sm transition-colors',
-                  current ? 'bg-white/10 text-zinc-50' : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100',
+                  'px-3 py-2 text-sm underline-offset-8 transition-colors hover:text-accent',
+                  current ? 'text-accent underline' : 'text-muted',
                 ]}
               >
                 {label}

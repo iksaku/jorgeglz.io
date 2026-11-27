@@ -7,24 +7,57 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+@theme {
+  --color-page: #f7f6f2;
+  --color-ink: #292f2b;
+  --color-body: #434b45;
+  --color-muted: #646e66;
+  --color-rule: #dce0d8;
+  --color-accent: #3b6552;
+  --color-surface: #ecefe7;
+}
+
+:root {
+  color-scheme: light;
+}
+
 .prose {
-  --tw-prose-body: var(--color-zinc-300);
-  --tw-prose-headings: var(--color-zinc-50);
-  --tw-prose-links: var(--color-orange-300);
-  --tw-prose-bold: var(--color-zinc-50);
-  --tw-prose-counters: var(--color-zinc-500);
-  --tw-prose-bullets: var(--color-zinc-600);
-  --tw-prose-hr: var(--color-zinc-800);
-  --tw-prose-quotes: var(--color-zinc-400);
-  --tw-prose-quote-borders: var(--color-orange-400);
-  --tw-prose-captions: var(--color-zinc-500);
-  --tw-prose-code: var(--color-zinc-100);
-  --tw-prose-th-borders: var(--color-zinc-700);
-  --tw-prose-td-borders: var(--color-zinc-800);
+  --tw-prose-body: var(--color-body);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-quotes: var(--color-body);
+  --tw-prose-quote-borders: var(--color-rule);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-rule);
+  --tw-prose-td-borders: var(--color-rule);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+@media (max-width: 760px) {
+  .prose {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+}
+
+.prose p {
+  text-wrap: pretty;
 }
 
 .prose a {
   font-weight: 400;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 /* Keep anchor-linked headings clear of the sticky header when scrolled to. */
@@ -145,9 +178,9 @@
 }
 
 .prose code {
-  background-color: var(--color-zinc-800);
+  background-color: var(--color-surface);
   border-radius: 0.25rem;
-  font-weight: 600;
+  font-weight: 500;
   padding: 0.25rem;
 }
 
@@ -170,6 +203,9 @@
 
 .prose .mermaid {
   @apply flex justify-center my-6 -mx-6 @max-2xl:rounded-none;
+  background: #282a36;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
 }
 
 .prose .mermaid > svg {
@@ -177,8 +213,8 @@
 }
 
 .prose strong {
-  font-weight: 700;
-  letter-spacing: 0.025em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .prose :is(h1, h2, h3, h4, h5, h6) > a {

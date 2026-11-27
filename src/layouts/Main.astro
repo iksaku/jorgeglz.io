@@ -13,7 +13,7 @@ const { class: bodyClass } = Astro.props
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#18181b" />
+    <meta name="theme-color" content="#f7f6f2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <Font cssVariable="--font-inter" preload />
@@ -24,7 +24,7 @@ const { class: bodyClass } = Astro.props
     <slot name="meta" />
   </head>
 
-  <body class:list={[bodyClass]}>
+  <body class:list={['flex min-h-screen flex-col bg-page text-body antialiased', bodyClass]}>
     <slot />
   </body>
 </html>
