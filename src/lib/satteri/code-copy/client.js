@@ -1,4 +1,4 @@
-(() => {
+document.addEventListener('astro:page-load', () => {
   async function copyText(text) {
     try {
       if (window.isSecureContext && navigator.clipboard) {
@@ -37,4 +37,4 @@
       }, 1600)
     })
   })
-})()
+})
