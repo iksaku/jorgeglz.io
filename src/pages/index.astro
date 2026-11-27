@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets'
+import Avatar from '~/assets/avatar.jpeg'
+import Footer from '~/components/Footer.astro'
+import Header from '~/components/Header.astro'
+import Seo from '~/components/Seo.astro'
+import Main from '~/layouts/Main.astro'
+
+const projects = [
+  {
+    name: 'Inertia SolidJS Adapter',
+    description: 'I built this to use SolidJS with Inertia. It’s the adapter I use in my own side projects.',
+    href: 'https://github.com/iksaku/inertia-adapter-solid',
+    language: 'TypeScript',
+  },
+  {
+    name: 'Laravel Mass Update',
+    description: 'A Laravel package for updating a bunch of records with different values in a single query.',
+    href: 'https://github.com/iksaku/laravel-mass-update',
+    language: 'PHP',
+  },
+]
+---
+
+<Main class="bg-[#121110] text-[#f5efe6] antialiased">
+  <Seo
+    slot="meta"
+    title="Jorge González"
+    description="I’m Jorge González, also known as iksaku. I work on SnapShooter at DigitalOcean and build little tools for the web."
+  />
+
+  <Header />
+
+  <div class="mx-auto max-w-[76rem] px-6 sm:px-10">
+    <main>
+      <section
+        aria-labelledby="intro"
+        class="grid min-h-[calc(100svh-3rem)] items-center gap-10 py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)] md:gap-12 lg:gap-16"
+      >
+        <div>
+          <p class="mb-5 font-mono text-sm text-orange-300 sm:mb-7">Hey, I’m</p>
+          <h1 id="intro" class="text-[clamp(3.125rem,9vw,8rem)] leading-[0.88] font-semibold tracking-[-0.085em]">
+            Jorge<br />González<span class="text-orange-400">.</span>
+          </h1>
+          <p class="mt-7 max-w-[30rem] text-lg leading-relaxed text-[#c2b7a9] sm:mt-9 sm:text-xl">
+            Online, I’m <span class="font-mono text-[0.9em] text-[#f5efe6]">iksaku</span>. I work on SnapShooter at
+            DigitalOcean and build little tools for the web on the side.
+          </p>
+        </div>
+
+        <figure
+          class="relative mx-auto w-full max-w-[26rem] border border-[#423930] bg-[#1e1a16] p-2.5 sm:p-3.5 md:ml-auto"
+        >
+          <Image
+            src={Avatar}
+            alt="Jorge González"
+            widths={[360, 560, 832]}
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 34vw, 90vw"
+            class="aspect-[5/4] w-full object-cover object-[center_32%] md:aspect-square"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption class="flex items-center justify-between gap-4 px-0.5 pt-3 font-mono text-xs text-[#c2b7a9]">
+            <span>Jorge / iksaku</span>
+            <span aria-hidden="true" class="text-orange-300">✳</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section
+        id="more"
+        aria-labelledby="more-title"
+        class="grid gap-8 border-t border-white/10 py-12 sm:py-16 md:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)] md:gap-16"
+      >
+        <h2 id="more-title" class="max-w-[12ch] text-4xl leading-tight font-semibold tracking-[-0.05em] sm:text-5xl">
+          A little more about me<span class="text-orange-400">.</span>
+        </h2>
+        <div class="max-w-xl space-y-4 text-lg leading-relaxed text-[#c2b7a9]">
+          <p>
+            I got into PHP writing Minecraft plugins. These days, I use Laravel and Livewire at work, and tinker with
+            Inertia and SolidJS on my own time.
+          </p>
+          <p>When I’m not at a keyboard, I like swimming and going to the gym.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-title" class="border-t border-white/10 py-12 sm:py-16">
+        <h2 id="projects-title" class="mb-7 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
+          A couple of things I’ve built<span class="text-orange-400">.</span>
+        </h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            projects.map(({ name, description, href, language }) => (
+              <li>
+                <a href={href} class="site-link group block h-full border border-white/10 bg-[#1c1916] p-5 sm:p-6">
+                  <span class="flex items-start justify-between gap-4">
+                    <span class="font-semibold">{name}</span>
+                    <span aria-hidden="true" class="text-orange-300">
+                      ↗︎
+                    </span>
+                  </span>
+                  <span class="mt-2 block leading-relaxed text-[#c2b7a9]">{description}</span>
+                  <span class="mt-5 block font-mono text-xs text-[#c2b7a9]">{language}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Main>
+
+<style>
+  .site-link:hover,
+  .site-link:focus-visible {
+    color: var(--color-orange-300);
+  }
+
+  .site-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>

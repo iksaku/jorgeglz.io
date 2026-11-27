@@ -1,2 +1,1 @@
-/ /blog 302
 /posts/* /blog/:splat 302
