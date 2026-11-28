@@ -1,29 +1,37 @@
 import mermaid from 'mermaid'
 
 mermaid.initialize({
-  startOnLoad: true,
-  // Dracula-flavored base theme to match the site's code blocks.
+  startOnLoad: false,
+  // Light theme using the site's Quiet journal palette.
   theme: 'base',
   themeVariables: {
-    background: 'transparent',
+    darkMode: false,
+    background: '#ecefe7',
     fontFamily: 'var(--font-sans)',
-    primaryColor: '#282a36',
-    primaryTextColor: '#f8f8f2',
-    primaryBorderColor: '#6272a4',
-    secondaryColor: '#44475a',
-    secondaryTextColor: '#f8f8f2',
-    tertiaryColor: '#21222c',
-    lineColor: '#f8f8f2',
-    textColor: '#f8f8f2',
-    actorBkg: '#282a36',
-    actorBorder: '#6272a4',
-    actorTextColor: '#f8f8f2',
-    signalColor: '#f8f8f2',
-    signalTextColor: '#f8f8f2',
-    sequenceNumberColor: '#282a36',
-    activationBkgColor: '#44475a',
-    noteBkgColor: '#44475a',
-    noteTextColor: '#f8f8f2',
-    noteBorderColor: '#6272a4',
+    primaryColor: '#f7f6f2',
+    primaryTextColor: '#292f2b',
+    primaryBorderColor: '#646e66',
+    secondaryColor: '#dce0d8',
+    secondaryTextColor: '#292f2b',
+    tertiaryColor: '#ecefe7',
+    lineColor: '#434b45',
+    textColor: '#292f2b',
+    actorBkg: '#f7f6f2',
+    actorBorder: '#646e66',
+    actorTextColor: '#292f2b',
+    signalColor: '#434b45',
+    signalTextColor: '#292f2b',
+    sequenceNumberColor: '#f7f6f2',
+    activationBkgColor: '#dce0d8',
+    noteBkgColor: '#dce0d8',
+    noteTextColor: '#292f2b',
+    noteBorderColor: '#646e66',
   },
+})
+
+// ClientRouter navigation does not fire window.load again.
+document.addEventListener('astro:page-load', () => {
+  mermaid.run({ querySelector: '.prose .mermaid' }).catch((error) => {
+    console.error('[mermaid] Failed to render diagram:', error)
+  })
 })

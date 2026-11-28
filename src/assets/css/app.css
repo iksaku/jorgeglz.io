@@ -212,14 +212,15 @@ a:focus-visible {
 }
 
 .prose .mermaid {
-  @apply flex justify-center my-6 -mx-6 @max-2xl:rounded-none;
-  background: #282a36;
+  @apply my-6 -mx-6 overflow-x-auto @max-2xl:rounded-none;
+  background: var(--color-surface);
   border-radius: 0.75rem;
   padding: 1.5rem;
 }
 
 .prose .mermaid > svg {
-  @apply max-w-none w-full min-h-fit h-auto;
+  /* Scroll wide diagrams on narrow screens instead of shrinking their labels. */
+  @apply block mx-auto max-w-none w-full min-w-[45rem] min-h-fit h-auto;
 }
 
 .prose strong {
