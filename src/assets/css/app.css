@@ -21,6 +21,16 @@
   color-scheme: light;
 }
 
+/* Keep title/date morphs brief, including the browser's default geometry animation.
+   Astro's reduced-motion rules continue to disable these animations entirely. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 120ms;
+  }
+}
+
 .prose {
   --tw-prose-body: var(--color-body);
   --tw-prose-headings: var(--color-ink);
