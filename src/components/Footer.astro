@@ -1,36 +1,16 @@
 ---
-import Bluesky from '~/components/icons/Bluesky.astro'
-import GitHub from '~/components/icons/GitHub.astro'
-import LinkedIn from '~/components/icons/LinkedIn.astro'
-import Twitter from '~/components/icons/Twitter.astro'
+import SocialLinks from '~/components/SocialLinks.astro'
 
-const socials = [
-  { href: 'https://github.com/iksaku', label: "Jorge's Github Profile", Icon: GitHub },
-  { href: 'https://www.linkedin.com/in/jorge-glz', label: "Jorge's LinkedIn Profile", Icon: LinkedIn },
-  { href: 'https://twitter.com/iksaku2', label: "Jorge's Twitter Profile", Icon: Twitter },
-  { href: 'https://bsky.app/profile/jorgeglz.io', label: "Jorge's Bluesky Profile", Icon: Bluesky },
-]
+interface Props {
+  showSocials?: boolean
+}
+
+const { showSocials = true } = Astro.props
 ---
 
 <footer class="w-full border-t border-rule px-6">
   <div class="mx-auto flex max-w-[70rem] flex-col items-center gap-4 py-8 md:flex-row md:justify-between">
-    <ul class="flex items-center gap-3">
-      {
-        socials.map(({ href, label, Icon }) => (
-          <li>
-            <a
-              href={href}
-              target="_blank"
-              rel="nofollow noopener noreferrer"
-              aria-label={label}
-              class="flex size-11 items-center justify-center rounded-full text-muted ring-1 ring-rule transition-colors hover:bg-surface hover:text-accent"
-            >
-              <Icon class="size-5" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {showSocials && <SocialLinks />}
     <div class="text-sm text-muted">&copy; 2019 - 2026</div>
   </div>
 </footer>
