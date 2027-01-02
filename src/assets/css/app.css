@@ -213,6 +213,8 @@ a:focus-visible {
 
 .prose .mermaid {
   @apply my-6 -mx-6 overflow-x-auto @max-2xl:rounded-none;
+  /* Mermaid 13 reads this for both text measurement and SVG styling. */
+  --mermaid-fontFamily: var(--font-sans);
   background: var(--color-surface);
   border-radius: 0.75rem;
   padding: 1.5rem;

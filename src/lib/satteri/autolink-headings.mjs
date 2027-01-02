@@ -15,7 +15,7 @@ export function satteriAutolinkHeadings() {
         const id = node.properties?.id
         if (typeof id !== 'string' || id.length === 0) return
 
-        ctx.setProperty(node, 'children', [
+        ctx.setField(node, 'children', [
           {
             type: 'element',
             tagName: 'a',

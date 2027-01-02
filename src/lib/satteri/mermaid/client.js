@@ -7,7 +7,6 @@ mermaid.initialize({
   themeVariables: {
     darkMode: false,
     background: '#ecefe7',
-    fontFamily: 'var(--font-sans)',
     primaryColor: '#f7f6f2',
     primaryTextColor: '#292f2b',
     primaryBorderColor: '#646e66',

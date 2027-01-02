@@ -42,32 +42,24 @@ const {
   />
 
   <div class="mx-auto max-w-[45rem] @container">
-    {
-      !!post.data.image && (
-        <Image
-          src={post.data.image}
-          alt={`${post.data.title} header image`}
-          class="aspect-4/1 w-full rounded-xl object-cover object-top ring-1 ring-rule"
-          loading="eager"
-        />
-      )
-    }
+    {!!post.data.image && (
+      <Image
+        src={post.data.image}
+        alt={`${post.data.title} header image`}
+        class="aspect-4/1 w-full rounded-xl object-cover object-top ring-1 ring-rule"
+        loading="eager"
+      />
+    )}
 
     <header class="mt-8 mb-10">
       <div class="mb-4">
-        {
-          !post.data.date ? (
-            <span class="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-medium text-red-700">Draft</span>
-          ) : (
-            <time
-              class="text-sm text-muted"
-              datetime={post.data.date!.toISO()}
-              transition:name={`post-date-${post.id}`}
-            >
-              {post.data.date!.toFormat('yyyy-LL-dd')}
-            </time>
-          )
-        }
+        {!post.data.date ? (
+          <span class="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-medium text-red-700">Draft</span>
+        ) : (
+          <time class="text-sm text-muted" datetime={post.data.date!.toISO()} transition:name={`post-date-${post.id}`}>
+            {post.data.date!.toFormat('yyyy-LL-dd')}
+          </time>
+        )}
       </div>
       <h1
         class="text-[2rem] leading-[1.14] font-medium tracking-[-0.04em] text-ink sm:text-[2.625rem]"

@@ -23,28 +23,26 @@ const socials = [
 ---
 
 <ul
-  class={introduction
-    ? 'grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap sm:items-center'
-    : 'flex items-center gap-3'}
->
-  {
-    socials.map(({ href, name, label, Icon }) => (
-      <li>
-        <a
-          href={href}
-          target="_blank"
-          rel="nofollow noopener noreferrer"
-          aria-label={label}
-          class={
-            introduction
-              ? 'flex min-h-11 items-center gap-2 text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline'
-              : 'flex size-11 items-center justify-center rounded-full text-muted ring-1 ring-rule transition-colors hover:bg-surface hover:text-accent'
-          }
-        >
-          <Icon class={introduction ? 'size-4 shrink-0' : 'size-5'} />
-          {introduction && <span>{name}</span>}
-        </a>
-      </li>
-    ))
+  class={
+    introduction ? 'grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:flex-wrap sm:items-center' : 'flex items-center gap-3'
   }
+>
+  {socials.map(({ href, name, label, Icon }) => (
+    <li>
+      <a
+        {href}
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        aria-label={label}
+        class={
+          introduction
+            ? 'flex min-h-11 items-center gap-2 text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline'
+            : 'flex size-11 items-center justify-center rounded-full text-muted ring-1 ring-rule transition-colors hover:bg-surface hover:text-accent'
+        }
+      >
+        <Icon class={introduction ? 'size-4 shrink-0' : 'size-5'} />
+        {introduction && <span>{name}</span>}
+      </a>
+    </li>
+  ))}
 </ul>
