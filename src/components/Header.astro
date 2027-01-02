@@ -13,25 +13,23 @@ const navLinks = [
     </a>
 
     <ul class="flex items-center gap-1">
-      {
-        navLinks.map(({ href, label }) => {
-          const current = Astro.url.pathname.replace(/\/$/, '') === href
-          return (
-            <li>
-              <a
-                href={`${href}/`}
-                aria-current={current ? 'page' : undefined}
-                class:list={[
-                  'px-3 py-2 text-sm underline-offset-8 transition-colors hover:text-accent',
-                  current ? 'text-accent underline' : 'text-muted',
-                ]}
-              >
-                {label}
-              </a>
-            </li>
-          )
-        })
-      }
+      {navLinks.map(({ href, label }) => {
+        const current = Astro.url.pathname.replace(/\/$/, '') === href
+        return (
+          <li>
+            <a
+              href={`${href}/`}
+              aria-current={current ? 'page' : undefined}
+              class:list={[
+                'px-3 py-2 text-sm underline-offset-8 transition-colors hover:text-accent',
+                current ? 'text-accent underline' : 'text-muted',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        )
+      })}
     </ul>
   </nav>
 </header>
